@@ -3,7 +3,7 @@ import "./App.css";
 function App () {
     return (
         <div>
-            <h1>GHS-MITHA_KHEL</h1>
+            
         </div>
     )
 }
