@@ -1,9 +1,9 @@
-import React from "react";
+import Header from "./Components/Header.jsx";
 import "./App.css";
-function App () {
+function App() {
     return (
         <div>
-            
+            <Header />
         </div>
     )
 }
