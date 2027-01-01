@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import './Hero.css';
 
 const carouselSlides = [
@@ -33,6 +33,7 @@ const carouselText = [
 
 function Hero () {
     const [activeSlide, setActiveSlide] = useState(0);
+    const rulesRef = useRef(null);
 
     useEffect(() => {
         const carouselTimer = window.setInterval(() => {
@@ -40,6 +41,32 @@ function Hero () {
         }, 4000);
 
         return () => window.clearInterval(carouselTimer);
+    }, []);
+
+    useEffect(() => {
+        const rulesSection = rulesRef.current;
+        if (!rulesSection) return undefined;
+
+        const ruleCards = rulesSection.querySelectorAll(".school-rule");
+        if (!("IntersectionObserver" in window)) {
+            ruleCards.forEach((card) => card.classList.add("is-visible"));
+            return undefined;
+        }
+
+        const ruleObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+        );
+
+        ruleCards.forEach((card) => ruleObserver.observe(card));
+        return () => ruleObserver.disconnect();
     }, []);
 
     const showPreviousSlide = () => {
@@ -199,48 +226,68 @@ function Hero () {
                 </p>
             </section>
 
-            <section className="school-rules-section" aria-labelledby="school-rules-title">
-                <h2 id="school-rules-title">Our School Rules & Regulations</h2>
+            <section ref={rulesRef} className="school-rules-section" aria-labelledby="school-rules-title">
+                <h2 id="school-rules-title">RULES & REGULATIONS</h2>
                 <span className="school-rules-line" aria-hidden="true" />
 
                 <div className="school-rule">
-                    <h3>Discipline & Punctuality</h3>
-                    <p>
-                        Students must come on time, respect teachers, and maintain
-                        discipline in class and school.
-                    </p>
+                    <span className="rule-number">01</span>
+                    <div className="rule-copy">
+                        <h3>Discipline & Punctuality</h3>
+                        <p>
+                            Students must come on time, respect teachers, and maintain
+                            discipline in class and school.
+                        </p>
+                    </div>
+                    <span className="rule-shield" aria-hidden="true">🛡️</span>
                 </div>
 
                 <div className="school-rule">
-                    <h3>Uniform & Appearance</h3>
-                    <p>
-                        Clean and complete school uniform is compulsory every day.
-                        Students must look neat and tidy.
-                    </p>
+                    <span className="rule-number">02</span>
+                    <div className="rule-copy">
+                        <h3>Uniform & Appearance</h3>
+                        <p>
+                            Clean and complete school uniform is compulsory every day.
+                            Students must look neat and tidy.
+                        </p>
+                    </div>
+                    <span className="rule-shield" aria-hidden="true">🛡️</span>
                 </div>
 
                 <div className="school-rule">
-                    <h3>Attendance & Studies</h3>
-                    <p>
-                        Regular attendance is must. Students must complete homework
-                        daily and prepare for tests.
-                    </p>
+                    <span className="rule-number">03</span>
+                    <div className="rule-copy">
+                        <h3>Attendance & Studies</h3>
+                        <p>
+                            Regular attendance is must. Students must complete homework
+                            daily and prepare for tests.
+                        </p>
+                    </div>
+                    <span className="rule-shield" aria-hidden="true">🛡️</span>
                 </div>
 
                 <div className="school-rule">
-                    <h3>Respect & Behaviour</h3>
-                    <p>
-                        No fighting, no bad language. Respect teachers, staff, and
-                        fellow students always.
-                    </p>
+                    <span className="rule-number">04</span>
+                    <div className="rule-copy">
+                        <h3>Respect & Behaviour</h3>
+                        <p>
+                            No fighting, no bad language. Respect teachers, staff, and
+                            fellow students always.
+                        </p>
+                    </div>
+                    <span className="rule-shield" aria-hidden="true">🛡️</span>
                 </div>
 
                 <div className="school-rule">
-                    <h3>Mobile & Cleanliness</h3>
-                    <p>
-                        Mobile phones are not allowed in school. Keep classrooms,
-                        ground, and school clean.
-                    </p>
+                    <span className="rule-number">05</span>
+                    <div className="rule-copy">
+                        <h3>Mobile & Cleanliness</h3>
+                        <p>
+                            Mobile phones are not allowed in school. Keep classrooms,
+                            ground, and school clean.
+                        </p>
+                    </div>
+                    <span className="rule-shield" aria-hidden="true">🛡️</span>
                 </div>
             </section>
             </div>
