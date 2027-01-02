@@ -5,6 +5,7 @@ import Hero from "./Components/Hero";
 import About from "./Pages/About";
 import Gallery from "./Pages/Gallery";
 import Contact from "./Pages/Contact";
+import Result from "./Pages/Result";
 import "./App.css";
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
                 <Route path="/about" element={<About />} />
                 <Route path="/gallery" element={<Gallery />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/result" element={<Result />} />
             </Routes>
             <Footer />
         </BrowserRouter>
