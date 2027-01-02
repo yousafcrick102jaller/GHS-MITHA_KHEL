@@ -4,6 +4,7 @@ import Footer from "./Components/Footer";
 import Hero from "./Components/Hero";
 import About from "./Pages/About";
 import Gallery from "./Pages/Gallery";
+import Contact from "./Pages/Contact";
 import "./App.css";
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
                 <Route path="/" element={<Hero />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/gallery" element={<Gallery />} />
+                <Route path="/contact" element={<Contact />} />
             </Routes>
             <Footer />
         </BrowserRouter>
