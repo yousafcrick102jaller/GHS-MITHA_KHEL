@@ -1,5 +1,6 @@
 import Header from "./Components/Header.jsx";
 import Hero from "./Components/Hero.jsx";
+import Footer from "./Components/Footer.jsx";
 import "./App.css";
 function App() {
     return (
@@ -8,6 +9,7 @@ function App() {
             <main>
                 <Hero />
             </main>
+            <Footer />
         </div>
     )
 }
