@@ -510,7 +510,7 @@
     }
 }
 
-.hero-metric-card {
+.school-stat-card {
     position: relative;
     overflow: hidden;
     min-height: 238px;
@@ -524,15 +524,15 @@
     animation: metric-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-metric-card:nth-child(2) {
+.school-stat-card:nth-child(2) {
     animation-delay: 0.12s;
 }
 
-.hero-metric-card:nth-child(3) {
+.school-stat-card:nth-child(3) {
     animation-delay: 0.24s;
 }
 
-.hero-metric-card::before {
+.school-stat-card::before {
     content: "";
     position: absolute;
     top: -70px;
@@ -544,28 +544,14 @@
     transition: transform 0.45s ease;
 }
 
-.teacher-card::before {
-    background: radial-gradient(circle, rgba(216, 165, 47, 0.16), transparent 70%);
-}
-
-.outcome-card::before {
-    background: radial-gradient(circle, rgba(0, 156, 98, 0.14), transparent 70%);
-}
-
-.hero-metric-card:hover {
+.school-stat-card:hover {
     border-color: rgba(0, 107, 69, 0.25);
     box-shadow: 0 25px 55px rgba(23, 55, 45, 0.16);
     transform: translateY(-9px);
 }
 
-.hero-metric-card:hover::before {
+.school-stat-card:hover::before {
     transform: scale(1.25);
-}
-
-:root[data-theme="dark"] .hero-metric-card {
-    border-color: rgba(70, 214, 160, 0.14);
-    background: rgba(11, 39, 33, 0.82);
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
 }
 
 .metric-top {
@@ -583,15 +569,6 @@
     border-radius: 14px;
     background: rgba(0, 107, 69, 0.1);
     color: var(--hero-green);
-}
-
-.teacher-card .metric-icon {
-    background: rgba(216, 165, 47, 0.13);
-    color: #b68112;
-}
-
-.outcome-card .metric-icon {
-    background: rgba(0, 156, 98, 0.11);
 }
 
 .metric-icon svg {
@@ -621,11 +598,7 @@
     letter-spacing: -0.02em;
 }
 
-.teacher-card .metric-number span {
-    color: var(--hero-gold);
-}
-
-.hero-metric-card h2 {
+.school-stat-card h2 {
     margin: 8px 0 17px;
     color: var(--hero-muted);
     font-size: 0.95rem;
@@ -680,11 +653,7 @@
     font-size: 0.78rem;
 }
 
-.teacher-card .metric-progress strong {
-    color: #b68112;
-}
-
-.hero-metric-card p {
+.school-stat-card p {
     display: flex;
     justify-content: space-between;
     gap: 10px;
@@ -693,7 +662,7 @@
     font-size: 0.68rem;
 }
 
-.hero-metric-card p span {
+.school-stat-card p span {
     color: var(--hero-green);
     font-weight: 750;
     text-align: right;
@@ -1164,7 +1133,7 @@
         margin-top: 68px;
     }
 
-    .outcome-card {
+    .school-stat-results {
         grid-column: 1 / -1;
     }
 
@@ -1344,11 +1313,11 @@
         margin-top: 58px;
     }
 
-    .outcome-card {
+    .school-stat-results {
         grid-column: auto;
     }
 
-    .hero-metric-card {
+    .school-stat-card {
         min-height: 222px;
         padding: 20px;
         border-radius: 24px;
@@ -1412,7 +1381,7 @@
         animation: none;
     }
 
-    .hero-metric-card,
+    .school-stat-card,
     .metric-progress-fill {
         animation: none;
     }

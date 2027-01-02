@@ -5,7 +5,7 @@ import "./Header.css";
 const navItems = [
     { label: "Home", to: "/" },
     { label: "About", to: "/about" },
-    { label: "Gallery", href: "#gallery" },
+    { label: "Gallery", to: "/gallery" },
     { label: "Contacts", href: "#contacts" },
     { label: "Results", href: "#results" },
     { label: "Our Team", href: "#our-team" },

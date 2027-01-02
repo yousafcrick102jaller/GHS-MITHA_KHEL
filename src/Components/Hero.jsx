@@ -132,7 +132,7 @@ function Hero () {
 
             <div className="hero-below">
             <div className="hero-metric-grid" aria-label="School figures">
-                <article className="hero-metric-card student-card">
+                <article className="school-stat-card school-stat-students">
                     <div className="metric-top">
                         <span className="metric-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -154,7 +154,7 @@ function Hero () {
                     <p>Student percentage <span>Exact % pending</span></p>
                 </article>
 
-                <article className="hero-metric-card teacher-card">
+                <article className="school-stat-card school-stat-teachers">
                     <div className="metric-top">
                         <span className="metric-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -170,12 +170,12 @@ function Hero () {
                         <span className="metric-progress-track" aria-hidden="true">
                             <span className="metric-progress-fill teacher-progress" />
                         </span>
-                        <strong>—%</strong>
+                        <strong>30+</strong>
                     </div>
-                    <p>Teacher percentage <span>Exact % pending</span></p>
+                    <p>Teaching team <span>30+ educators</span></p>
                 </article>
 
-                <article className="hero-metric-card outcome-card">
+                <article className="school-stat-card school-stat-results">
                     <div className="metric-top">
                         <span className="metric-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
