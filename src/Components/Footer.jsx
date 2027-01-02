@@ -4,7 +4,7 @@ const quickLinks = [
     { label: "Home", href: "#home" },
     { label: "About the School", href: "#about" },
     { label: "Admission", href: "#apply" },
-    { label: "Results", href: "#results" },
+    { label: "Student Info", href: "#results" },
     { label: "Our Team", href: "#our-team" },
 ];
 

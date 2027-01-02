@@ -7,8 +7,8 @@ const navItems = [
     { label: "About", to: "/about" },
     { label: "Gallery", to: "/gallery" },
     { label: "Contact", to: "/contact" },
-    { label: "Result", to: "/result" },
-    { label: "Board Result", to: "/board-result" },
+    { label: "Student Info", to: "/result" },
+    { label: "Result", to: "/board-result" },
     { label: "Our Team", to: "/team" },
 ];
 
