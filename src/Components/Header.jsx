@@ -8,7 +8,7 @@ const navItems = [
     { label: "Gallery", to: "/gallery" },
     { label: "Contact", to: "/contact" },
     { label: "Result", to: "/result" },
-    { label: "Our Team", href: "#our-team" },
+    { label: "Our Team", to: "/team" },
 ];
 
 function Header() {
