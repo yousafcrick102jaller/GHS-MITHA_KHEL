@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Header.css";
 
 const navItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
+    { label: "Home", to: "/" },
+    { label: "About", to: "/about" },
     { label: "Gallery", href: "#gallery" },
     { label: "Contacts", href: "#contacts" },
     { label: "Results", href: "#results" },
@@ -56,16 +57,27 @@ function Header() {
 
                 <div className={`nav-wrap ${menuOpen ? "is-open" : ""}`}>
                     <nav className="main-nav" aria-label="Main navigation">
-                        {navItems.map((item, index) => (
-                            <a
-                                className={`nav-link ${index === 0 ? "active" : ""}`}
-                                href={item.href}
-                                key={item.label}
-                                onClick={closeMenu}
-                            >
-                                <span>{item.label}</span>
-                            </a>
-                        ))}
+                        {navItems.map((item, index) =>
+                            item.to ? (
+                                <Link
+                                    className={`nav-link ${index === 0 ? "active" : ""}`}
+                                    to={item.to}
+                                    key={item.label}
+                                    onClick={closeMenu}
+                                >
+                                    {item.label}
+                                </Link>
+                            ) : (
+                                <a
+                                    className="nav-link"
+                                    href={item.href}
+                                    key={item.label}
+                                    onClick={closeMenu}
+                                >
+                                    <span>{item.label}</span>
+                                </a>
+                            ),
+                        )}
                     </nav>
                 </div>
 
