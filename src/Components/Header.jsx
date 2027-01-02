@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
 
 const navItems = [
@@ -40,7 +40,7 @@ function Header() {
         <header className="site-header">
             <div className="header-shell">
                 <div className="brand">
-                    <a className="brand-link" href="#home" onClick={closeMenu}>
+                    <Link className="brand-link" to="/" onClick={closeMenu}>
                         <span className="logo-frame">
                             <img
                                 className="school-logo"
@@ -52,21 +52,24 @@ function Header() {
                             <strong>GHS Mitha Khel</strong>
                             <small>Learn · Lead · Succeed</small>
                         </span>
-                    </a>
+                    </Link>
                 </div>
 
                 <div className={`nav-wrap ${menuOpen ? "is-open" : ""}`}>
                     <nav className="main-nav" aria-label="Main navigation">
-                        {navItems.map((item, index) =>
+                        {navItems.map((item) =>
                             item.to ? (
-                                <Link
-                                    className={`nav-link ${index === 0 ? "active" : ""}`}
+                                <NavLink
+                                    className={({ isActive }) =>
+                                        `nav-link ${isActive ? "active" : ""}`
+                                    }
                                     to={item.to}
                                     key={item.label}
                                     onClick={closeMenu}
+                                    end={item.to === "/"}
                                 >
                                     {item.label}
-                                </Link>
+                                </NavLink>
                             ) : (
                                 <a
                                     className="nav-link"

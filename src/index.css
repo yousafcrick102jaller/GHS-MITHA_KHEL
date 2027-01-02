@@ -1,0 +1,272 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    background: #eef5f1;
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    background: #071c18;
+    color-scheme: dark;
+}
+
+body,
+#root {
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-theme="dark"] .about-page {
+    --about-green: #46d6a0;
+    --about-green-dark: #baf4dd;
+    --about-green-light: #46d6a0;
+    --about-gold: #f0c75c;
+    --about-gold-light: #f0c75c;
+    --about-ink: #effaf5;
+    --about-muted: #a8beb7;
+    --about-surface: #0b2721;
+    --about-page: #071c18;
+    --about-shadow: 0 18px 45px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .contact-page {
+    --contact-green: #46d6a0;
+    --contact-green-dark: #baf4dd;
+    --contact-green-light: #46d6a0;
+    --contact-gold: #f0c75c;
+    --contact-gold-light: #f0c75c;
+    --contact-ink: #effaf5;
+    --contact-muted: #a8beb7;
+    --contact-page-bg: #071c18;
+}
+
+:root[data-theme="dark"] .about-page,
+:root[data-theme="dark"] .contact-page,
+:root[data-theme="dark"] .team-page,
+:root[data-theme="dark"] .result-page,
+:root[data-theme="dark"] .gallery-page {
+    background:
+        radial-gradient(circle at 8% 12%, rgba(70, 214, 160, 0.08), transparent 26%),
+        radial-gradient(circle at 92% 42%, rgba(240, 199, 92, 0.07), transparent 24%),
+        #071c18;
+    color: #effaf5;
+}
+
+:root[data-theme="dark"] .about-section,
+:root[data-theme="dark"] .principal-section,
+:root[data-theme="dark"] .teachers-section,
+:root[data-theme="dark"] .contact-content,
+:root[data-theme="dark"] .result-container,
+:root[data-theme="dark"] .gallery-page,
+:root[data-theme="dark"] .team-page {
+    color: #effaf5;
+}
+
+:root[data-theme="dark"] .about-section h2,
+:root[data-theme="dark"] .principal-copy h2,
+:root[data-theme="dark"] .contact-section-heading h2,
+:root[data-theme="dark"] .contact-address-block h3,
+:root[data-theme="dark"] .contact-message-sent,
+:root[data-theme="dark"] .result-heading,
+:root[data-theme="dark"] .result-section-heading,
+:root[data-theme="dark"] .result-position-name,
+:root[data-theme="dark"] .result-position-detail dd,
+:root[data-theme="dark"] .result-summary-label,
+:root[data-theme="dark"] .result-table-head .result-table-cell,
+:root[data-theme="dark"] .result-name-cell,
+:root[data-theme="dark"] .student-information-heading,
+:root[data-theme="dark"] .student-information-card dd,
+:root[data-theme="dark"] .team-section-heading h1,
+:root[data-theme="dark"] .team-section-heading h2,
+:root[data-theme="dark"] .team-form-wrap h2,
+:root[data-theme="dark"] .team-message-list h2,
+:root[data-theme="dark"] .team-rule-card p,
+:root[data-theme="dark"] .team-field,
+:root[data-theme="dark"] .team-message-card p,
+:root[data-theme="dark"] .gallery-heading {
+    color: #effaf5;
+}
+
+:root[data-theme="dark"] .story-copy p,
+:root[data-theme="dark"] .principal-copy p,
+:root[data-theme="dark"] .contact-section-heading p,
+:root[data-theme="dark"] .contact-card strong,
+:root[data-theme="dark"] .contact-address-block h3,
+:root[data-theme="dark"] .contact-form-field > span,
+:root[data-theme="dark"] .result-subheading,
+:root[data-theme="dark"] .result-position-detail dt,
+:root[data-theme="dark"] .result-summary-label,
+:root[data-theme="dark"] .result-table-cell,
+:root[data-theme="dark"] .student-information-line,
+:root[data-theme="dark"] .student-information-search span,
+:root[data-theme="dark"] .student-information-card dt,
+:root[data-theme="dark"] .student-information-empty,
+:root[data-theme="dark"] .team-section-heading p,
+:root[data-theme="dark"] .team-field,
+:root[data-theme="dark"] .gallery-caption {
+    color: #a8beb7;
+}
+
+:root[data-theme="dark"] .story-image-wrap,
+:root[data-theme="dark"] .principal-photo,
+:root[data-theme="dark"] .contact-card,
+:root[data-theme="dark"] .contact-address-card,
+:root[data-theme="dark"] .contact-form-card,
+:root[data-theme="dark"] .contact-map-frame,
+:root[data-theme="dark"] .result-position-card,
+:root[data-theme="dark"] .result-summary-card,
+:root[data-theme="dark"] .result-table-section,
+:root[data-theme="dark"] .student-information,
+:root[data-theme="dark"] .student-information-card,
+:root[data-theme="dark"] .team-section,
+:root[data-theme="dark"] .team-rule-card,
+:root[data-theme="dark"] .team-form-wrap,
+:root[data-theme="dark"] .team-principal-form,
+:root[data-theme="dark"] .team-message-card {
+    border-color: rgba(155, 215, 185, 0.14);
+    background: rgba(11, 39, 33, 0.86);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.34);
+}
+
+:root[data-theme="dark"] .contact-form-field input,
+:root[data-theme="dark"] .contact-form-field textarea,
+:root[data-theme="dark"] .student-information-search input,
+:root[data-theme="dark"] .student-information-filters button,
+:root[data-theme="dark"] .team-field input,
+:root[data-theme="dark"] .team-field select,
+:root[data-theme="dark"] .team-field textarea,
+:root[data-theme="dark"] .result-search-input,
+:root[data-theme="dark"] .result-filter-button {
+    border-color: rgba(155, 215, 185, 0.18);
+    background: #0b2721;
+    color: #effaf5;
+}
+
+:root[data-theme="dark"] .contact-form-field input:focus,
+:root[data-theme="dark"] .contact-form-field textarea:focus,
+:root[data-theme="dark"] .student-information-search input:focus,
+:root[data-theme="dark"] .team-field input:focus,
+:root[data-theme="dark"] .team-field select:focus,
+:root[data-theme="dark"] .team-field textarea:focus,
+:root[data-theme="dark"] .result-search-input:focus {
+    border-color: #46d6a0;
+    background: #0d3028;
+    box-shadow: 0 0 0 4px rgba(70, 214, 160, 0.12);
+}
+
+:root[data-theme="dark"] .result-table,
+:root[data-theme="dark"] .result-table-head,
+:root[data-theme="dark"] .result-table-body .result-table-row:hover,
+:root[data-theme="dark"] .result-position,
+:root[data-theme="dark"] .result-grade,
+:root[data-theme="dark"] .result-row-count,
+:root[data-theme="dark"] .team-section-label,
+:root[data-theme="dark"] .team-success {
+    background: #0d3028;
+    color: #46d6a0;
+}
+
+:root[data-theme="dark"] .result-table-cell,
+:root[data-theme="dark"] .result-position-detail,
+:root[data-theme="dark"] .student-information-card dl div,
+:root[data-theme="dark"] .result-table-wrap {
+    border-color: rgba(155, 215, 185, 0.14);
+}
+
+:root[data-theme="dark"] .gallery-card {
+    background: #0b2721;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .gallery-caption {
+    border-color: rgba(155, 215, 185, 0.18);
+    background: rgba(11, 39, 33, 0.86);
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 0.95rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    address,
+    dd,
+    dt,
+    strong,
+    a,
+    button,
+    input,
+    select,
+    textarea {
+        overflow-wrap: anywhere;
+    }
+
+    .contact-card,
+    .contact-address-block,
+    .team-rule-card,
+    .student-information-card dl div,
+    .result-position-detail {
+        min-width: 0;
+    }
+
+    .contact-form-row,
+    .contact-card-grid,
+    .team-rules-grid,
+    .team-form,
+    .student-card-grid,
+    .result-top-grid,
+    .result-top-grid-single,
+    .result-summary-grid,
+    .gallery-grid,
+    .hero-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-content,
+    .gallery-page,
+    .result-container,
+    .team-page {
+        width: calc(100% - 20px);
+    }
+
+    .contact-hero h1,
+    .about-banner h1,
+    .result-heading,
+    .gallery-heading,
+    .team-section-heading h1,
+    .team-section-heading h2 {
+        font-size: clamp(2.15rem, 13vw, 3.4rem);
+    }
+}
