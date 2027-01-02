@@ -54,6 +54,14 @@ const teachers = [
     { name: "Rashid Zaman Sir", subject: "Physics Teacher", photo: "/public/seniors/physics.jpg" }
 ];
 
+const facilities = [
+    { name: "Camera Facility", photo: "/facility/CAmeras-systems.jpg" },
+    { name: "Lab Facility", photo: "/facility/Scie-lab.jpg" },
+    { name: "Computer Lab Facility", photo: "/facility/Comput-lab.jpg" },
+    { name: "Playground Facility", photo: "/facility/playground.jpg" },
+    { name: "School Office Facility", photo: "/facility/School-office.jpg" },
+];
+
 function About() {
     const handleStoryImageError = (event) => {
         event.currentTarget.onerror = null;
@@ -249,6 +257,176 @@ function About() {
                             </article>
                         ))}
                     </div>
+                </div>
+            </section>
+
+            <section className="about-section about-facility-section">
+                <style>{`
+                    .about-facility-section {
+                        padding-top: 3rem;
+                    }
+
+                    .about-facility-grid {
+                        display: grid;
+                        grid-template-columns: repeat(6, minmax(0, 1fr));
+                        gap: 1.5rem;
+                        max-width: 1120px;
+                        margin: 2.5rem auto 0;
+                    }
+
+                    .about-facility-card {
+                        grid-column: span 2;
+                        position: relative;
+                        aspect-ratio: 1 / 1;
+                        overflow: hidden;
+                        border-radius: 20px;
+                        background: #e9eef2;
+                        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+                        transition: transform 0.25s ease, box-shadow 0.25s ease;
+                    }
+
+                    .about-facility-card:nth-child(4) {
+                        grid-column: 2 / span 2;
+                    }
+
+                    .about-facility-card:nth-child(5) {
+                        grid-column: 4 / span 2;
+                    }
+
+                    .about-facility-card:hover {
+                        transform: translateY(-8px);
+                        box-shadow: 0 18px 38px rgba(15, 23, 42, 0.22);
+                    }
+
+                    .about-facility-photo {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        object-fit: cover;
+                    }
+
+                    .about-facility-name {
+                        position: absolute;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        min-height: 26%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 1rem 1.25rem;
+                        border: 1px solid rgba(255, 255, 255, 0.4);
+                        border-radius: 20px 20px 20px 20px;
+                        background: rgba(255, 255, 255, 0.25);
+                        -webkit-backdrop-filter: blur(12px);
+                        backdrop-filter: blur(12px);
+                        color: #ffffff;
+                        font-size: clamp(1rem, 1.7vw, 1.35rem);
+                        font-weight: 700;
+                        text-align: center;
+                        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+                    }
+
+                    @media (max-width: 767px) {
+                        .about-facility-grid {
+                            grid-template-columns: 1fr;
+                            max-width: 420px;
+                            gap: 1.25rem;
+                        }
+
+                        .about-facility-card,
+                        .about-facility-card:nth-child(4),
+                        .about-facility-card:nth-child(5) {
+                            grid-column: auto;
+                        }
+                    }
+                `}</style>
+                <div className="section-heading centered-heading">
+                    <span>Our Campus</span>
+                    <h2>Our Facilities</h2>
+                </div>
+                <div className="about-facility-grid">
+                    {facilities.map((facility) => (
+                        <article className="about-facility-card" key={facility.name}>
+                            <img
+                                className="about-facility-photo"
+                                src={facility.photo}
+                                alt={facility.name}
+                            />
+                            <div className="about-facility-name">{facility.name}</div>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <section className="about-section about-location-section">
+                <style>{`
+                    .about-location-section {
+                        padding-top: 3rem;
+                    }
+
+                    .about-location-map {
+                        width: 100%;
+                        height: 400px;
+                        display: block;
+                        overflow: hidden;
+                        border: 0;
+                        border-radius: 20px;
+                        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+                    }
+
+                    .about-location-button {
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin-top: 1.5rem;
+                        padding: 0.85rem 1.35rem;
+                        border-radius: 999px;
+                        background: #1769aa;
+                        color: #ffffff;
+                        font-weight: 700;
+                        text-decoration: none;
+                        transition: transform 0.25s ease, background 0.25s ease;
+                    }
+
+                    .about-location-button:hover {
+                        transform: translateY(-3px);
+                        background: #11558a;
+                    }
+
+                    .about-location-button-wrap {
+                        text-align: center;
+                    }
+
+                    @media (max-width: 767px) {
+                        .about-location-map {
+                            height: 400px;
+                        }
+                    }
+                `}</style>
+                <div className="section-heading centered-heading">
+                    <span>Find Us</span>
+                    <h2>Our School Location</h2>
+                </div>
+                <iframe
+                    className="about-location-map"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2831.7510419421574!2d71.19095117484392!3d33.14368496515856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38d8877d57565c2d%3A0x821adff11714c104!2sGovt%20high%20school%20Mitha%20Khel!5e1!3m2!1sen!2s!4v1798794586517!5m2!1sen!2s"
+                    width="100%"
+                    height="400"
+                    allowFullScreen={true}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    title="Government High School Mitha Khel location"
+                ></iframe>
+                <div className="about-location-button-wrap">
+                    <a
+                        className="about-location-button"
+                        href="https://www.google.com/maps/search/?api=1&query=33.14368496515856%2C71.19095117484392"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps
+                    </a>
                 </div>
             </section>
 
