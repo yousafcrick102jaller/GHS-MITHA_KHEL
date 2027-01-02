@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AccessGate from "./AccessGate";
 import "./Team.css";
 
 const teacherRules = [
@@ -53,6 +54,7 @@ function Team() {
     };
 
     return (
+        <AccessGate>
         <main className="team-page">
             <section className="team-section team-teachers">
                 <div className="team-section-heading">
@@ -217,6 +219,7 @@ function Team() {
                 </div>
             </section>
         </main>
+        </AccessGate>
     );
 }
 

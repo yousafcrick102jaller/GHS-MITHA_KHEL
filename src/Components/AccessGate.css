@@ -1,0 +1,387 @@
+.access-gate {
+    --bg: #ffffff;
+    --card: rgba(255, 255, 255, 0.72);
+    --text: #17324d;
+    position: relative;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    overflow: hidden;
+    padding: 32px 16px;
+    background: var(--bg);
+}
+
+.access-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.access-orb-one {
+    width: 260px;
+    height: 260px;
+    top: -90px;
+    left: -70px;
+    background: linear-gradient(135deg, #77b9ff, #c5dfff);
+}
+
+.access-orb-two {
+    width: 320px;
+    height: 320px;
+    right: -110px;
+    bottom: -150px;
+    background: linear-gradient(135deg, #ae87ff, #d9cbff);
+}
+
+.access-card {
+    position: relative;
+    z-index: 1;
+    width: min(480px, 100%);
+    padding: 34px 38px 38px;
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    border-radius: 28px;
+    background: var(--card);
+    box-shadow: 0 28px 80px rgba(47, 93, 155, 0.24), inset 0 1px rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    animation: access-card-in 0.72s cubic-bezier(.2,.85,.25,1) both;
+}
+
+.access-logo {
+    display: block;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(57, 104, 171, 0.24));
+    animation: access-logo-float 3.2s ease-in-out infinite;
+}
+
+.access-heading-wrap {
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.access-heading-wrap h1 {
+    margin: 0;
+    color: #153b63;
+    font-size: clamp(2.1rem, 8vw, 3rem);
+    line-height: 1.05;
+}
+
+.access-heading-wrap p {
+    margin: 10px 0 0;
+    color: #5a7090;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.access-form {
+    display: grid;
+    gap: 17px;
+    animation: access-form-in 0.62s 0.12s ease both;
+}
+
+.access-field {
+    display: grid;
+    gap: 7px;
+    color: #234766;
+    font-size: 0.84rem;
+    font-weight: 800;
+}
+
+.access-input-wrap {
+    position: relative;
+}
+
+.access-input-wrap svg {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: #6f86a5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+    pointer-events: none;
+}
+
+.access-input-wrap input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 15px 0 46px;
+    border: 1px solid rgba(83, 129, 180, 0.22);
+    border-radius: 14px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.access-input-wrap input:focus {
+    border-color: #4f7cff;
+    box-shadow: 0 0 0 4px rgba(79, 124, 255, 0.15), 0 8px 22px rgba(79, 124, 255, 0.12);
+    transform: scale(1.015);
+}
+
+.access-error {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 80, 88, 0.1);
+    color: #c82833;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.access-open {
+    position: relative;
+    width: 100%;
+    min-height: 56px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #347ff7, #6d4cf3 58%, #8b54ee);
+    box-shadow: 0 12px 28px rgba(81, 78, 219, 0.28);
+    color: #ffffff;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.access-open::after {
+    content: "";
+    position: absolute;
+    width: 45%;
+    height: 180%;
+    top: -40%;
+    left: -55%;
+    transform: rotate(18deg);
+    background: rgba(255, 255, 255, 0.34);
+    transition: left 0.55s ease;
+}
+
+.access-open:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 17px 34px rgba(81, 78, 219, 0.38);
+}
+
+.access-open:hover::after {
+    left: 115%;
+}
+
+.access-card-shake {
+    animation: access-shake 0.42s ease;
+}
+
+.access-success {
+    display: grid;
+    min-height: 420px;
+    place-items: center;
+    align-content: center;
+    text-align: center;
+    animation: access-success-in 0.35s ease both;
+}
+
+.access-success-tick {
+    width: 92px;
+    height: 92px;
+    margin-bottom: 22px;
+}
+
+.access-success-tick svg {
+    width: 100%;
+    height: 100%;
+}
+
+.access-success-tick circle {
+    fill: #23b76a;
+    stroke: #23b76a;
+    stroke-width: 2;
+}
+
+.access-success-tick path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-dasharray: 34;
+    stroke-dashoffset: 34;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 4;
+    animation: access-tick 0.45s 0.15s ease forwards;
+}
+
+.access-success h2 {
+    margin: 0;
+    color: #17864b;
+    font-size: 2rem;
+}
+
+.access-success p {
+    margin: 8px 0 0;
+    color: #5a7090;
+}
+
+.access-logout {
+    position: fixed;
+    z-index: 1000;
+    top: 92px;
+    right: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 15px;
+    border: 1px solid rgba(75, 111, 158, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 10px 28px rgba(47, 93, 155, 0.18);
+    color: #244d78;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 850;
+    cursor: pointer;
+    backdrop-filter: blur(14px);
+}
+
+.access-page-enter {
+    animation: access-page-in 0.55s ease both;
+}
+
+@keyframes access-card-in {
+    from { opacity: 0; transform: translateY(24px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes access-form-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes access-logo-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes access-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(7px); }
+    75% { transform: translateX(-4px); }
+}
+
+@keyframes access-success-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes access-tick {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes access-page-in {
+    from { opacity: 0; filter: blur(6px); }
+    to { opacity: 1; filter: blur(0); }
+}
+
+@media (max-width: 560px) {
+    .access-gate {
+        padding: 16px;
+    }
+
+    .access-card {
+        width: 100%;
+        padding: 28px 20px 30px;
+        border-radius: 24px;
+    }
+
+    .access-logout {
+        top: 76px;
+        right: 10px;
+    }
+}
+
+:root[data-theme="dark"] .access-gate,
+body.dark .access-gate {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #ffffff;
+}
+
+:root[data-theme="dark"] .access-card,
+body.dark .access-card {
+    border-color: rgba(151, 186, 230, 0.16);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42), inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .access-heading-wrap h1,
+:root[data-theme="dark"] .access-field,
+:root[data-theme="dark"] .access-input-wrap input,
+body.dark .access-heading-wrap h1,
+body.dark .access-field,
+body.dark .access-input-wrap input {
+    color: var(--text);
+}
+
+:root[data-theme="dark"] .access-heading-wrap p,
+:root[data-theme="dark"] .access-success p,
+body.dark .access-heading-wrap p,
+body.dark .access-success p {
+    color: #9eb5cf;
+}
+
+:root[data-theme="dark"] .access-input-wrap input,
+body.dark .access-input-wrap input {
+    border-color: rgba(164, 194, 230, 0.24);
+    background: #0f172a;
+}
+
+:root[data-theme="dark"] .access-input-wrap input::placeholder,
+body.dark .access-input-wrap input::placeholder {
+    color: #cbd5e1;
+    opacity: 1;
+}
+
+:root[data-theme="dark"] .access-input-wrap input:focus,
+body.dark .access-input-wrap input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.18), 0 8px 22px rgba(96, 165, 250, 0.16);
+}
+
+:root[data-theme="dark"] .access-error,
+body.dark .access-error {
+    background: rgba(255, 80, 88, 0.16);
+    color: #fecaca;
+}
+
+:root[data-theme="dark"] .access-logout,
+body.dark .access-logout {
+    border-color: rgba(164, 194, 230, 0.22);
+    background: #1e293b;
+    color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .access-card,
+    .access-form,
+    .access-logo,
+    .access-success-tick path,
+    .access-page-enter {
+        animation: none;
+    }
+
+    .access-open,
+    .access-input-wrap input {
+        transition: none;
+    }
+}

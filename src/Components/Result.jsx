@@ -1,125 +1,83 @@
-import { useMemo, useState } from "react";
-import "./result.css";
+import AccessGate from "./AccessGate";
+import StudentInformation from "./StudentInformation";
+import "../Pages/Result.css";
 
-function makeName(index) {
-    const repeatCount = Math.floor((index - 1) / 26) + 1;
-    const letterIndex = (index - 1) % 26;
-    return String.fromCharCode(65 + letterIndex).repeat(repeatCount);
-}
+const resultPositionData = [
+    { position: "1st", name: "First Position Holder", number: "1" },
+    { position: "2nd", name: "Second Position Holder", number: "2" },
+    { position: "3rd", name: "Third Position Holder", number: "3" },
+];
 
-function makeStudents(className) {
-    return Array.from({ length: 125 }, (_, index) => ({
-        studentName: makeName(index + 1),
-        fatherName: `Father ${((index + 1) % 6) || 6}`,
-        className,
-        rollNo: index + 1,
-    }));
-}
-
-const students = [
-    ...makeStudents("9th"),
-    ...makeStudents("10th"),
+const resultBoardSections = [
+    { year: "2022", cards: resultPositionData.slice(0, 1) },
+    { year: "2023", cards: resultPositionData.slice(0, 1) },
+    { year: "2024", cards: resultPositionData },
+    { year: "2025", cards: resultPositionData },
+    { year: "2026", cards: resultPositionData },
 ];
 
 function Result() {
-    const [filter, setFilter] = useState("All");
-    const [search, setSearch] = useState("");
-
-    const filteredStudents = useMemo(() => {
-        const query = search.trim().toLowerCase();
-
-        return students
-            .filter((student) => {
-                const matchesClass =
-                    filter === "All" || student.className === filter;
-                const matchesSearch =
-                    !query ||
-                    String(student.rollNo).includes(query) ||
-                    student.studentName.toLowerCase().includes(query);
-                return matchesClass && matchesSearch;
-            })
-            .sort((first, second) => {
-                if (first.rollNo !== second.rollNo) {
-                    return first.rollNo - second.rollNo;
-                }
-                return first.className === "9th" ? -1 : 1;
-            });
-    }, [filter, search]);
-
     return (
-        <section className="student-information" aria-labelledby="student-information-heading">
-            <header className="student-information-header">
-                <h2 className="student-information-heading" id="student-information-heading">
-                    Students Information
-                </h2>
-                <p className="student-information-eyebrow">Student Information Search</p>
-                <p className="student-information-line">
-                    Search by: Roll Number, Name, Class
-                </p>
-            </header>
-
-            <div className="student-information-controls">
-                <label className="student-information-search">
-                    <span>Search by roll number or name</span>
-                    <input
-                        type="search"
-                        value={search}
-                        onChange={(event) => setSearch(event.target.value)}
-                        placeholder="Search by roll number or name"
-                    />
-                </label>
-
-                <div className="student-information-filters" aria-label="Filter by class">
-                    {[
-                        ["All", "All Students"],
-                        ["9th", "Class 9th"],
-                        ["10th", "Class 10th"],
-                    ].map(([value, label]) => (
-                        <button
-                            type="button"
-                            key={value}
-                            className={filter === value ? "student-filter-active" : ""}
-                            onClick={() => setFilter(value)}
-                            aria-pressed={filter === value}
-                        >
-                            {label}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            <div className="student-card-grid">
-                {filteredStudents.map((student) => (
-                    <article
-                        className="student-information-card"
-                        key={`${student.className}-${student.rollNo}`}
-                    >
-                        <dl>
-                            <div>
-                                <dt>Student Name</dt>
-                                <dd>{student.studentName}</dd>
-                            </div>
-                            <div>
-                                <dt>Father Name</dt>
-                                <dd>{student.fatherName}</dd>
-                            </div>
-                            <div>
-                                <dt>Class</dt>
-                                <dd>{student.className}</dd>
-                            </div>
-                            <div>
-                                <dt>Roll No</dt>
-                                <dd>{student.rollNo}</dd>
-                            </div>
-                        </dl>
-                    </article>
-                ))}
-            </div>
-
-            {filteredStudents.length === 0 && (
-                <p className="student-information-empty">No students match your search.</p>
-            )}
-        </section>
+        <AccessGate>
+            <main className="result-page">
+                <section className="result-container">
+                    <header className="result-header">
+                        <p className="result-eyebrow">GHS Mitha Khel</p>
+                        <h1 className="result-heading">Board Results</h1>
+                        <p className="result-subheading">
+                            Outstanding achievements from our 10th class students only.
+                        </p>
+                    </header>
+                    <div className="result-board-sections">
+                        {resultBoardSections.map((section) => (
+                            <section
+                                className="result-board-section"
+                                aria-labelledby={`result-board-${section.year}`}
+                                key={section.year}
+                            >
+                                <h2
+                                    className="result-section-heading result-board-heading"
+                                    id={`result-board-${section.year}`}
+                                >
+                                    Board Result {section.year} - Class 10th
+                                </h2>
+                                <div
+                                    className={`result-top-grid ${section.cards.length === 1 ? "result-top-grid-single" : ""}`}
+                                >
+                                    {section.cards.map((student) => (
+                                        <article
+                                            className="result-position-card"
+                                            key={`${section.year}-${student.position}`}
+                                        >
+                                            <span className="result-position">{student.position}</span>
+                                            <div className="result-position-avatar" aria-hidden="true">
+                                                {student.number}
+                                            </div>
+                                            <h3 className="result-position-name">{student.name}</h3>
+                                            <dl className="result-position-details">
+                                                <div className="result-position-detail">
+                                                    <dt>Father Name</dt><dd>Father Name</dd>
+                                                </div>
+                                                <div className="result-position-detail">
+                                                    <dt>Class</dt><dd>10th</dd>
+                                                </div>
+                                                <div className="result-position-detail">
+                                                    <dt>Roll No</dt><dd>000000</dd>
+                                                </div>
+                                                <div className="result-position-detail">
+                                                    <dt>Marks</dt><dd>1050 / 1100</dd>
+                                                </div>
+                                            </dl>
+                                        </article>
+                                    ))}
+                                </div>
+                            </section>
+                        ))}
+                    </div>
+                    <StudentInformation />
+                </section>
+            </main>
+        </AccessGate>
     );
 }
 
